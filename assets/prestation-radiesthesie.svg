@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8e9dc"/><stop offset="1" stop-color="#bbc8b1"/></linearGradient>
+  <linearGradient id="brass" x2="1" y2=".6"><stop stop-color="#82633e"/><stop offset=".3" stop-color="#e5c27e"/><stop offset=".56" stop-color="#f0d598"/><stop offset=".8" stop-color="#a97a40"/><stop offset="1" stop-color="#745538"/></linearGradient>
+  <radialGradient id="paper"><stop stop-color="#f5ecd4"/><stop offset="1" stop-color="#d8c9a7"/></radialGradient>
+  <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h1m4 4h1" stroke="#627056" stroke-opacity=".15" stroke-width=".7"/></pattern>
+  <g id="tick"><path d="M320 202v-12" stroke="#806d4d" stroke-width="1.7"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0h640v400H0z"/>
+<g fill="none" stroke="#87977a" stroke-width="1.3" opacity=".45">
+  <path d="M-30 78C80 23 119 95 179 78S258 15 330 34s110 45 172 20 100-26 159 3M-30 94c112-51 149 18 214 1s79-58 147-45 109 40 170 20 107-26 160 1M-30 112c112-48 156 14 217 0s80-56 147-44 108 35 169 19 107-24 158 2"/>
+  <path d="M-10 341c100-43 165 6 239-7s142-48 224-27 130 21 201-5m-663 54c108-40 167 9 242-6s140-43 220-24 135 22 201-5m-661 51c104-35 167 10 244-4s141-39 217-23 135 20 201-5"/>
+</g>
+<g transform="translate(0 76) scale(1 .72) translate(0 -76)">
+  <circle cx="320" cy="254" r="141" fill="#6b7051" opacity=".17" transform="translate(0 8)"/>
+  <circle cx="320" cy="254" r="140" fill="url(#paper)" stroke="#9e8c68" stroke-width="2"/>
+  <g fill="none" stroke="#9c8965" opacity=".85">
+    <circle cx="320" cy="254" r="128"/><circle cx="320" cy="254" r="113"/><circle cx="320" cy="254" r="78"/>
+    <path d="M192 254h256m-128-128v256m-91-219 182 182m0-182L229 345"/>
+    <circle cx="320" cy="254" r="39"/>
+  </g>
+  <g transform="translate(0 52)">
+    <use href="#tick"/><use href="#tick" transform="rotate(15 320 202)"/><use href="#tick" transform="rotate(30 320 202)"/>
+    <use href="#tick" transform="rotate(45 320 202)"/><use href="#tick" transform="rotate(60 320 202)"/><use href="#tick" transform="rotate(75 320 202)"/>
+    <use href="#tick" transform="rotate(90 320 202)"/><use href="#tick" transform="rotate(105 320 202)"/><use href="#tick" transform="rotate(120 320 202)"/>
+    <use href="#tick" transform="rotate(135 320 202)"/><use href="#tick" transform="rotate(150 320 202)"/><use href="#tick" transform="rotate(165 320 202)"/>
+    <use href="#tick" transform="rotate(180 320 202)"/><use href="#tick" transform="rotate(195 320 202)"/><use href="#tick" transform="rotate(210 320 202)"/>
+    <use href="#tick" transform="rotate(225 320 202)"/><use href="#tick" transform="rotate(240 320 202)"/><use href="#tick" transform="rotate(255 320 202)"/>
+    <use href="#tick" transform="rotate(270 320 202)"/><use href="#tick" transform="rotate(285 320 202)"/><use href="#tick" transform="rotate(300 320 202)"/>
+    <use href="#tick" transform="rotate(315 320 202)"/><use href="#tick" transform="rotate(330 320 202)"/><use href="#tick" transform="rotate(345 320 202)"/>
+  </g>
+</g>
+<path d="M317-8c8 28-5 52 3 81 4 16 2 29-1 48" fill="none" stroke="#80603b" stroke-width="2"/>
+<path d="M317-8c8 28-5 52 3 81 4 16 2 29-1 48" fill="none" stroke="#ecd29a" stroke-width="3" stroke-dasharray="2 5"/>
+<g stroke="#765c39" stroke-width="1.6" stroke-linejoin="round">
+  <ellipse cx="319" cy="125" rx="5" ry="7" fill="url(#brass)"/>
+  <path d="m319 131-25 46 25 48 25-48z" fill="url(#brass)"/>
+  <path d="m319 131-8 46 8 48 11-48z" fill="#c69d60" opacity=".75"/>
+  <path d="M294 177h50m-25-46-8 46 8 48" fill="none"/>
+</g>
+<path fill="url(#grain)" d="M0 0h640v400H0z" opacity=".65"/>
+</svg>
