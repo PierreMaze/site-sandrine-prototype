@@ -85,3 +85,57 @@
     show();
   });
 })();
+(() => {
+  "use strict";
+  if (!("IntersectionObserver" in window) || !window.matchMedia) return;
+
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motionPreference.matches || navigator.connection?.saveData) return;
+
+  const targets = [...document.querySelectorAll([
+    "main .section-heading", ".parcours-identity", ".parcours-copy",
+    ".offer-featured", ".offer-category-card", ".review-quote", ".review-actions",
+    ".faq-intro", ".faq-list", ".contact-intro", ".contact-methods", ".closing-content"
+  ].join(","))];
+  const viewportBottom = window.innerHeight + 32;
+  // Read all positions before changing any classes.
+  const belowViewport = targets.filter(element => !element.hidden &&
+    element.getBoundingClientRect().top > viewportBottom);
+  if (!belowViewport.length) return;
+
+  const pending = new Set(belowViewport);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) reveal(entry.target);
+    });
+  }, { rootMargin: "0px 0px -24px 0px", threshold: 0.03 });
+
+  function stop() {
+    observer.disconnect();
+    document.removeEventListener("focusin", onFocus);
+    motionPreference.removeEventListener?.("change", onPreference);
+  }
+  function reveal(element) {
+    if (!pending.delete(element)) return;
+    element.classList.add("motion-visible");
+    observer.unobserve(element);
+    if (!pending.size) stop();
+  }
+  function onFocus(event) {
+    const element = event.target.closest?.(".motion-reveal");
+    if (element) reveal(element);
+  }
+  function onPreference(event) {
+    if (!event.matches) return;
+    pending.forEach(element => element.classList.remove("motion-reveal", "motion-visible"));
+    pending.clear();
+    stop();
+  }
+
+  document.addEventListener("focusin", onFocus);
+  motionPreference.addEventListener?.("change", onPreference);
+  belowViewport.forEach(element => {
+    element.classList.add("motion-reveal");
+    observer.observe(element);
+  });
+})();
